@@ -1,0 +1,15 @@
+name: Refresh Lock
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 5 * * 1"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  refresh:
+    uses: RogerNavelsaker/nixpkgs/.github/workflows/reusable-refresh-lock.yml@main
+    secrets: inherit
