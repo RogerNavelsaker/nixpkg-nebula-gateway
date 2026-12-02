@@ -15,12 +15,13 @@
     ];
   };
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/02c087f3fe673c9e317f206a627cb6b910336dbe";
+  inputs.multiverse.url = "github:fzakaria/nixpkgs-multiverse";
 
-  outputs = { self, nixpkgs, ... }:
+  outputs = { self, multiverse, ... }:
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
+      # multiverse revision 2026-11-01-0bb2eedc20e4: an indexed revision shipping nebula 1.11.2 (tip has 1.12.0, which fails the version assertion).
+      pkgs = multiverse.multiverse.${system}.at "0bb2eedc20e4";
 
       nebulaVersion = "1.11.2";
       nebula = assert pkgs.nebula.version == nebulaVersion; pkgs.nebula;
