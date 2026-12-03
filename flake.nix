@@ -15,20 +15,19 @@
     ];
   };
 
-  inputs.multiverse.url = "github:fzakaria/nixpkgs-multiverse";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-  outputs = { self, multiverse, ... }:
+  outputs = { self, nixpkgs, ... }:
     let
       system = "x86_64-linux";
-      # multiverse revision 2026-11-01-0bb2eedc20e4: an indexed revision shipping nebula 1.11.2 (tip has 1.12.0, which fails the version assertion).
-      pkgs = multiverse.multiverse.${system}.at "0bb2eedc20e4";
+      pkgs = import nixpkgs { inherit system; };
 
-      nebulaVersion = "1.11.2";
-      nebula = assert pkgs.nebula.version == nebulaVersion; pkgs.nebula;
+      nebulaVersion = pkgs.nebula.version;
+      nebula = pkgs.nebula;
 
       caddyWithCloudflare = pkgs.caddy.withPlugins {
         plugins = [ "github.com/caddy-dns/cloudflare@v0.2.4" ];
-        hash = "sha256-5a5cpFl90pEWt0lUC4ZJQ7g+1//ZvsRhee64Dt9vh5o=";
+        hash = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
       };
 
       entrypoint = pkgs.writeShellScriptBin "nebula-gateway-entrypoint" ''

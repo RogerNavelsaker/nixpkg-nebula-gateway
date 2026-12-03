@@ -4,8 +4,5 @@
   "reason": "tracks nixpkgs channel versions; no upstream sync",
   "version_file": "",
   "pinned_paths": [],
-  "sync_script": "",
-  "lock_inputs": [
-    "multiverse"
-  ]
+  "sync_script": ""
 }
